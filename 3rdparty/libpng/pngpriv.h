@@ -524,7 +524,14 @@
     * <fp.h> if possible.
     */
 #    if !defined(__MATH_H__) && !defined(__MATH_H) && !defined(__cmath__)
-#      include <fp.h>
+#      ifdef __APPLE__
+         /* Current Apple SDKs define TARGET_OS_MAC on every Apple platform
+          * but no longer ship the classic Mac OS <fp.h>; use <math.h>.
+          */
+#        include <math.h>
+#      else
+#        include <fp.h>
+#      endif
 #    endif
 #  else
 #    include <math.h>
